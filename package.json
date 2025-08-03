@@ -1,0 +1,161 @@
+{
+  "name": "cursor-ai-local",
+  "displayName": "MIA AI Personal Local",
+  "description": "🤖 Asistente de IA local con chat moderno para generación de código - 100% offline con Ollama",
+  "version": "1.0.0",
+  "publisher": "mia-ai-local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/mia-ai-local.git"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "ai",
+    "chat",
+    "code-generation",
+    "ollama",
+    "local-ai",
+    "python",
+    "typescript"
+  ],
+  "activationEvents": [
+    "onCommand:cursor-ai-local.generateCode",
+    "onCommand:cursor-ai-local.generateAndExecute",
+    "onCommand:cursor-ai-local.getContext"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursor-ai-local.generateCode",
+        "title": "MIA AI: Generar Código",
+        "category": "MIA AI"
+      },
+      {
+        "command": "cursor-ai-local.generateAndExecute",
+        "title": "MIA AI: Generar y Ejecutar",
+        "category": "MIA AI"
+      },
+      {
+        "command": "cursor-ai-local.getContext",
+        "title": "MIA AI: Obtener Contexto",
+        "category": "MIA AI"
+      },
+      {
+        "command": "cursor-ai-local.configure",
+        "title": "MIA AI: Configurar",
+        "category": "MIA AI"
+      },
+      {
+        "command": "cursor-ai-local.openChat",
+        "title": "MIA AI: Abrir Chat",
+        "category": "MIA AI"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cursor-ai-local.openChat",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m"
+      },
+      {
+        "command": "cursor-ai-local.generateCode",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "cursor-ai-local.generateAndExecute",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "cursor-ai-local.generateCode",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "cursor-ai-local.generateAndExecute",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "cursor-ai-local.getContext",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "cursor-ai-local.configure"
+        },
+        {
+          "command": "cursor-ai-local.openChat"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "cursor-ai-local.generateCode",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "cursor-ai-local.generateAndExecute",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MIA AI Local",
+      "properties": {
+        "cursorAILocal.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8001",
+          "description": "URL del servidor API de MIA AI Local"
+        },
+        "cursorAILocal.autoExecute": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ejecutar acciones automáticamente después de generar código"
+        },
+        "cursorAILocal.maxTokens": {
+          "type": "number",
+          "default": 1000,
+          "description": "Número máximo de tokens para generar"
+        },
+        "cursorAILocal.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "description": "Temperatura para la generación (0.0 - 1.0)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+} 
